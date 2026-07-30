@@ -8,6 +8,16 @@ Universal Link routing and App Store fallback pages for:
 The site deliberately keeps coordinates out of public URLs. Apps exchange a
 short-lived map viewport through an on-device App Group container.
 
+## Production
+
+- Base URL: `https://tenkarars-app-links.tenkarars.workers.dev`
+- AASA: `/.well-known/apple-app-site-association`
+- AMAGUMO fallback: `/open/amagumo`
+- Offline map fallback: `/open/offline-map`
+
+The AASA and fallback routes run through the Worker before static asset
+routing. Preview URLs are disabled.
+
 ## Routes
 
 - `/.well-known/apple-app-site-association`

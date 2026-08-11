@@ -61,8 +61,10 @@ test("renders only the active app on the landing page", async () => {
   const html = await response.text();
 
   assert.match(html, /オフライン登山地図/);
-  assert.match(html, /href="\/open\/offline-map"/);
-  assert.doesNotMatch(html, /\/open\/amagumo/i);
+  const appLinks = [
+    ...html.matchAll(/href="(\/open\/[^\"]+)"/g),
+  ].map(([, href]) => href);
+  assert.deepEqual([...new Set(appLinks)], ["/open/offline-map"]);
 });
 
 test("renders the offline map fallback without location data", async () => {
@@ -76,7 +78,7 @@ test("renders the offline map fallback without location data", async () => {
   assert.doesNotMatch(html, /latitude|longitude|緯度|経度/i);
 });
 
-test("returns 404 for the retired app fallback", async () => {
-  const response = await fetchPath("/open/amagumo");
+test("returns 404 for an unregistered app fallback", async () => {
+  const response = await fetchPath("/open/retired-app");
   assert.equal(response.status, 404);
 });

@@ -34,13 +34,6 @@ test("serves AASA without redirect and with JSON content type", async () => {
   const body = await response.json();
   assert.deepEqual(body.applinks.details, [
     {
-      appIDs: ["92JTKBLC22.com.ryosakamoto.amagumo.preview"],
-      components: [
-        { "/": "/open/amagumo" },
-        { "/": "/open/amagumo/*" },
-      ],
-    },
-    {
       appIDs: ["92JTKBLC22.com.ryosakamoto.OfflineJapanMap"],
       components: [
         { "/": "/open/offline-map" },
@@ -62,6 +55,16 @@ test("supports AASA HEAD requests", async () => {
   assert.equal(await response.text(), "");
 });
 
+test("renders only the active app on the landing page", async () => {
+  const response = await fetchPath("/");
+  assert.equal(response.status, 200);
+  const html = await response.text();
+
+  assert.match(html, /オフライン登山地図/);
+  assert.match(html, /href="\/open\/offline-map"/);
+  assert.doesNotMatch(html, /\/open\/amagumo/i);
+});
+
 test("renders the offline map fallback without location data", async () => {
   const response = await fetchPath("/open/offline-map");
   assert.equal(response.status, 200);
@@ -73,11 +76,7 @@ test("renders the offline map fallback without location data", async () => {
   assert.doesNotMatch(html, /latitude|longitude|緯度|経度/i);
 });
 
-test("renders the AMAGUMO 雨量プレビュー pre-release fallback", async () => {
+test("returns 404 for the retired app fallback", async () => {
   const response = await fetchPath("/open/amagumo");
-  assert.equal(response.status, 200);
-  const html = await response.text();
-
-  assert.match(html, /AMAGUMO 雨量プレビューは公開準備中です/);
-  assert.doesNotMatch(html, /apps\.apple\.com/);
+  assert.equal(response.status, 404);
 });

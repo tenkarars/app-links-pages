@@ -11,7 +11,7 @@ export default function Home() {
         </p>
         <nav className="link-list" aria-label="アプリ一覧">
           <Link href="/open/offline-map">オフライン登山地図</Link>
-          <Link href="/open/amagumo">AMAGUMO</Link>
+          <Link href="/open/amagumo">AMAGUMO 雨量プレビュー</Link>
         </nav>
         <p className="privacy-note">
           地図の表示位置や位置情報は、このWebサイトへ送信されません。

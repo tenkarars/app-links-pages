@@ -17,13 +17,6 @@ const association = {
   applinks: {
     details: [
       {
-        appIDs: ["92JTKBLC22.com.ryosakamoto.amagumo.preview"],
-        components: [
-          { "/": "/open/amagumo" },
-          { "/": "/open/amagumo/*" },
-        ],
-      },
-      {
         appIDs: ["92JTKBLC22.com.ryosakamoto.OfflineJapanMap"],
         components: [
           { "/": "/open/offline-map" },

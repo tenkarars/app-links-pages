@@ -3,9 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 const offlineMapStoreURL =
-  "https://apps.apple.com/jp/app/id6778970928?pt=129017864&ct=amagumo_to_offline_map&mt=8";
+  "https://apps.apple.com/jp/app/id6778970928";
 
-type Target = "amagumo" | "offline-map";
+type Target = "offline-map";
 
 interface TargetContent {
   eyebrow: string;
@@ -14,12 +14,6 @@ interface TargetContent {
 }
 
 const content: Record<Target, TargetContent> = {
-  amagumo: {
-    eyebrow: "AMAGUMO 雨量プレビュー",
-    title: "AMAGUMO 雨量プレビューは公開準備中です",
-    summary:
-      "公開後、このページからApp Storeへ進めるようになります。位置情報はこのWebサイトへ送信されていません。",
-  },
   "offline-map": {
     eyebrow: "オフライン登山地図",
     title: "アプリが開きませんでした",
@@ -29,7 +23,7 @@ const content: Record<Target, TargetContent> = {
 };
 
 function isTarget(value: string): value is Target {
-  return value === "amagumo" || value === "offline-map";
+  return value === "offline-map";
 }
 
 export async function generateMetadata({
@@ -67,18 +61,16 @@ export default async function OpenAppPage({
         <h1 id="page-title">{targetContent.title}</h1>
         <p className="summary">{targetContent.summary}</p>
 
-        {target === "offline-map" ? (
-          <a className="store-link" href={offlineMapStoreURL}>
-            App Storeで見る
-          </a>
-        ) : null}
+        <a className="store-link" href={offlineMapStoreURL}>
+          App Storeで見る
+        </a>
 
         <Link className="secondary-link" href="/">
           アプリ一覧へ戻る
         </Link>
 
         <p className="privacy-note">
-          アプリ間で渡す地図の表示位置は端末内だけに保存され、このURLには含まれません。
+          このページは位置情報を取得せず、URLにも位置情報を含めません。
         </p>
       </section>
     </main>

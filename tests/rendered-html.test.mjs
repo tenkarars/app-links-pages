@@ -73,11 +73,11 @@ test("renders the offline map fallback without location data", async () => {
   assert.doesNotMatch(html, /latitude|longitude|緯度|経度/i);
 });
 
-test("renders the AMAGUMO 雨量プレビュー pre-release fallback", async () => {
+test("renders the RAIN PREVIEW pre-release fallback", async () => {
   const response = await fetchPath("/open/amagumo");
   assert.equal(response.status, 200);
   const html = await response.text();
 
-  assert.match(html, /AMAGUMO 雨量プレビューは公開準備中です/);
+  assert.match(html, /RAIN PREVIEWは公開準備中です/);
   assert.doesNotMatch(html, /apps\.apple\.com/);
 });

@@ -15,8 +15,8 @@ interface TargetContent {
 
 const content: Record<Target, TargetContent> = {
   amagumo: {
-    eyebrow: "AMAGUMO 雨量プレビュー",
-    title: "AMAGUMO 雨量プレビューは公開準備中です",
+    eyebrow: "RAIN PREVIEW",
+    title: "RAIN PREVIEWは公開準備中です",
     summary:
       "公開後、このページからApp Storeへ進めるようになります。位置情報はこのWebサイトへ送信されていません。",
   },

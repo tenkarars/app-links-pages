@@ -32,13 +32,22 @@ test("serves AASA without redirect and with JSON content type", async () => {
   assert.match(response.headers.get("content-type") ?? "", /^application\/json\b/i);
 
   const body = await response.json();
-  assert.deepEqual(
-    body.applinks.details.map((detail) => detail.appIDs[0]),
-    [
-      "92JTKBLC22.com.ryosakamoto.amagumo",
-      "92JTKBLC22.com.ryosakamoto.OfflineJapanMap",
-    ],
-  );
+  assert.deepEqual(body.applinks.details, [
+    {
+      appIDs: ["92JTKBLC22.com.ryosakamoto.amagumo.preview"],
+      components: [
+        { "/": "/open/amagumo" },
+        { "/": "/open/amagumo/*" },
+      ],
+    },
+    {
+      appIDs: ["92JTKBLC22.com.ryosakamoto.OfflineJapanMap"],
+      components: [
+        { "/": "/open/offline-map" },
+        { "/": "/open/offline-map/*" },
+      ],
+    },
+  ]);
   assert.doesNotMatch(JSON.stringify(body), /latitude|longitude|coordinate/i);
 });
 
@@ -64,11 +73,11 @@ test("renders the offline map fallback without location data", async () => {
   assert.doesNotMatch(html, /latitude|longitude|緯度|経度/i);
 });
 
-test("renders the AMAGUMO pre-release fallback", async () => {
+test("renders the AMAGUMO 雨量プレビュー pre-release fallback", async () => {
   const response = await fetchPath("/open/amagumo");
   assert.equal(response.status, 200);
   const html = await response.text();
 
-  assert.match(html, /AMAGUMOは公開準備中です/);
+  assert.match(html, /AMAGUMO 雨量プレビューは公開準備中です/);
   assert.doesNotMatch(html, /apps\.apple\.com/);
 });

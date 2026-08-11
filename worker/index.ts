@@ -17,7 +17,7 @@ const association = {
   applinks: {
     details: [
       {
-        appIDs: ["92JTKBLC22.com.ryosakamoto.amagumo"],
+        appIDs: ["92JTKBLC22.com.ryosakamoto.amagumo.preview"],
         components: [
           { "/": "/open/amagumo" },
           { "/": "/open/amagumo/*" },
